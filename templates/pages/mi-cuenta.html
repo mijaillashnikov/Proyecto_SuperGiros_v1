@@ -1,0 +1,99 @@
+<div class="main-content">
+    <div class="container">
+        <div class="welcome-section">
+            <h1>¡Hola, <span id="userName">Usuario</span>!</h1>
+            <p>Bienvenido a tu panel de control de SuperGiros</p>
+        </div>
+
+        <div class="actions-grid">
+            <div class="action-card" data-page="transferencias">
+                <div class="action-icon"><i class="fas fa-exchange-alt"></i></div>
+                <h3>Realizar Transferencia</h3>
+                <p>Envía dinero a cuentas bancarias de forma segura y rápida</p>
+                <button class="btn">Ir a Transferencias</button>
+            </div>
+            <div class="action-card" data-page="giros">
+                <div class="action-icon"><i class="fas fa-money-bill-wave"></i></div>
+                <h3>Realizar Giro</h3>
+                <p>Envía dinero de DNI a DNI de forma instantánea</p>
+                <button class="btn">Ir a Giros</button>
+            </div>
+            <div class="action-card">
+                <div class="action-icon"><i class="fas fa-history"></i></div>
+                <h3>Historial de Transacciones</h3>
+                <p>Revisa todas tus operaciones realizadas en tu cuenta</p>
+                <button class="btn" onclick="window.cargarHistorial && window.cargarHistorial()">Ver Historial</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Mis Datos</h2>
+            <div class="user-info">
+                <div>
+                    <div class="info-item"><label>Nombres Completos</label><p id="userFullName">-</p></div>
+                    <div class="info-item"><label>DNI</label><p id="userDni">-</p></div>
+                    <div class="info-item"><label>Email</label><p id="userEmail">-</p></div>
+                </div>
+                <div>
+                    <div class="info-item"><label>Celular</label><p id="userPhone">-</p></div>
+                    <div class="info-item"><label>Fecha de Registro</label><p id="userRegisterDate">-</p></div>
+                    <div class="info-item"><label>Estado de Cuenta</label><p><span class="status completed">Activa</span></p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">
+                Últimas Transacciones
+                <button class="btn btn-sm" onclick="window.cargarHistorial && window.cargarHistorial()"><i class="fas fa-sync-alt"></i> Actualizar</button>
+            </h2>
+            <div class="table-responsive">
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Destinatario</th>
+                            <th>Monto</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsList">
+                        <tr><td colspan="6" style="text-align: center; padding: 20px;"><i class="fas fa-spinner fa-spin"></i> Cargando transacciones...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .container { width: 100%; max-width: 1200px; }
+    .welcome-section { background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio)); color: white; border-radius: 15px; padding: 30px; margin-bottom: 30px; text-align: center; }
+    .welcome-section h1 { margin-bottom: 10px; }
+    .welcome-section p { opacity: 0.9; }
+    .actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 30px; }
+    .action-card { background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); padding: 25px; text-align: center; transition: all 0.3s; cursor: pointer; }
+    .action-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); }
+    .action-icon { width: 70px; height: 70px; background: linear-gradient(to right, var(--azul-oscuro), var(--azul)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: white; font-size: 30px; }
+    .action-card h3 { color: var(--azul-oscuro); margin-bottom: 10px; }
+    .action-card p { color: #666; margin-bottom: 15px; }
+    .card { background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0,0.1); padding: 30px; margin-bottom: 30px; }
+    .card-title { color: var(--azul-oscuro); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--gris-claro); display: flex; justify-content: space-between; align-items: center; }
+    .user-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .info-item { margin-bottom: 15px; }
+    .info-item label { display: block; color: #666; font-size: 14px; margin-bottom: 5px; }
+    .info-item p { font-size: 16px; color: #333; }
+    .transactions-table { width: 100%; border-collapse: collapse; }
+    .transactions-table th, .transactions-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+    .transactions-table th { background-color: var(--gris-claro); color: var(--azul-oscuro); font-weight: 600; }
+    .transactions-table tr:hover { background-color: #f9f9f9; }
+    @media (max-width: 768px) {
+        .actions-grid { grid-template-columns: 1fr; }
+        .transactions-table { display: block; overflow-x: auto; }
+        .user-info { grid-template-columns: 1fr; }
+        .card-title { flex-direction: column; gap: 10px; align-items: flex-start; }
+        .welcome-section h1 { font-size: 2rem; }
+    }
+</style>

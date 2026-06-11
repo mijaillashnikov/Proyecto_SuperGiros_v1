@@ -1,0 +1,95 @@
+<div class="main-content">
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1>Regístrate en SuperGiros</h1>
+                <p>La forma más fácil de hacer tus transferencias y giros</p>
+            </div>
+            <div class="card-body">
+                <form id="registroForm">
+                    <div class="form-group">
+                        <label for="DNI">Documento de Identidad (DNI)</label>
+                        <div class="input-icon">
+                            <input type="text" id="DNI" class="form-control" placeholder="Ingresa tu DNI" required maxlength="8" pattern="[0-9]{8}" title="Ingresa 8 dígitos numéricos">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Nombre">Nombres</label>
+                        <div class="input-icon">
+                            <input type="text" id="Nombre" class="form-control" placeholder="Tus nombres" required title="Solo letras y espacios">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="Apellido_Paterno">Apellido Paterno</label>
+                            <input type="text" id="Apellido_Paterno" class="form-control" placeholder="Apellido paterno" required title="Solo letras">
+                        </div>
+                        <div class="form-group">
+                            <label for="Apellido_Materno">Apellido Materno</label>
+                            <input type="text" id="Apellido_Materno" class="form-control" placeholder="Apellido materno" required title="Solo letras">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Email">Correo Electrónico</label>
+                        <div class="input-icon">
+                            <input type="email" id="Email" class="form-control" placeholder="tucorreo@example.com" required>
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Celular">Número de Celular</label>
+                        <div class="input-icon">
+                            <input type="tel" id="Celular" class="form-control" placeholder="987654321" required maxlength="9" pattern="[0-9]{9}" title="Ingresa 9 dígitos numéricos">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="Contrasena">Contraseña</label>
+                            <div class="input-icon">
+                                <input type="password" id="Contrasena" class="form-control" placeholder="Crea una contraseña" required minlength="8" title="Mínimo 8 caracteres">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <small class="form-text">Mínimo 8 caracteres</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm_password">Confirmar Contraseña</label>
+                            <div class="input-icon">
+                                <input type="password" id="confirm_password" class="form-control" placeholder="Repite tu contraseña" required minlength="8">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">Acepto los <a href="#" onclick="mostrarTerminos()">Términos y Condiciones</a> y <a href="#" onclick="mostrarPrivacidad()">Política de Privacidad</a></label>
+                    </div>
+
+                    <button type="submit" class="btn">
+                        <i class="fas fa-user-plus"></i> Crear Cuenta
+                    </button>
+
+                    <div class="login-link" style="text-align:center; margin-top:20px; color:#555;">
+                        ¿Ya tienes una cuenta? <a href="#" data-page="sesion" style="color:var(--azul); font-weight:600;">Inicia sesión aquí</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalTerminos" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:10000; justify-content:center; align-items:center;">
+    <div style="background:white; padding:30px; border-radius:10px; max-width:600px; max-height:80vh; overflow-y:auto;">
+        <h3>Términos y Condiciones</h3>
+        <p>Al utilizar SuperGiros, aceptas ser mayor de 18 años, proporcionar información veraz y cumplir las regulaciones vigentes.</p>
+        <button onclick="cerrarModal()" class="btn">Cerrar</button>
+    </div>
+</div>

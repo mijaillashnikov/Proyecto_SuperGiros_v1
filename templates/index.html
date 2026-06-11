@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperGiros - Transferencias y Giros Rápidos</title>
+
+    <!-- Iconos y librería de alertas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Estilos globales (extraídos a /static/css) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    {% include 'partials/navbar.html' %}
+
+    <!-- Contenido dinámico SPA -->
+    <main id="app-content">
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin"></i> Cargando contenido...
+        </div>
+    </main>
+
+    {% include 'partials/footer.html' %}
+
+    <!-- Modal global de detalle de transacción (usuario) -->
+    <div id="detalleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-btn" onclick="document.getElementById('detalleModal').style.display='none';">&times;</span>
+                <h3>Detalle de la Transacción <span id="modalTransaccionId"></span></h3>
+            </div>
+            <div id="detalleModalBody" class="modal-body"></div>
+            <div style="text-align: right; margin-top: 20px;">
+                <button class="btn" style="background-color: #6c757d; width:auto;" onclick="document.getElementById('detalleModal').style.display='none';">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lógica de la aplicación (refactorizada a fetch + sessionStorage) -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
