@@ -1,8 +1,5 @@
 """Pruebas de integración de SuperGiros (Flask test client -> servicios -> DAO -> MySQL).
 
-Cubre los 4 escenarios críticos solicitados, más casos adicionales para
-elevar la cobertura del backend por encima del 90%.
-
 Requiere MySQL en ejecución (bd_supergiros con los procedimientos almacenados).
 Los datos se autolimpian (ver conftest.py).
 """

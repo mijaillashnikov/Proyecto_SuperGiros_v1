@@ -4,7 +4,7 @@ Arquitectura por capas (patrón DAO):
     controllers -> services -> dao -> MySQL
 
 Ejecutar:
-    python app.py
+    python run.py
 """
 from flask import Flask, abort, jsonify, render_template, send_from_directory
 

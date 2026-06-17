@@ -40,9 +40,9 @@ def _eliminar_datos_prueba():
 
 
 def _load_flask_app():
-    """Carga app.py por ruta (el paquete `app/` impide `import app`)."""
+    """Carga run.py por ruta (el paquete `app/` impide `import app`)."""
     spec = importlib.util.spec_from_file_location(
-        "supergiros_main", os.path.join(BASE_DIR, "app.py")
+        "supergiros_main", os.path.join(BASE_DIR, "run.py")
     )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
