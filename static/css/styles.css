@@ -601,3 +601,89 @@ body {
     width: 100%;
     position: absolute;
 }
+
+/* =====================================================================
+   SIG - Dashboard gerencial (pestañas, toolbar, contenedores Plotly)
+   Reutiliza .card, .summary-card, .status, .btn y .form-control
+   ===================================================================== */
+.sig-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 25px;
+    margin-bottom: 20px;
+}
+.sig-card { padding: 25px; margin-bottom: 25px; }
+.sig-card:hover { transform: none; }
+.sig-toolbar:hover { transform: none; }
+
+.sig-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+}
+.sig-tab {
+    background: transparent;
+    border: none;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.3s;
+}
+.sig-tab:hover { color: var(--azul-oscuro); background: rgba(35, 165, 217, 0.08); }
+.sig-tab.active {
+    color: #fff;
+    background: linear-gradient(to right, var(--azul-oscuro), var(--azul));
+    border-bottom-color: var(--azul-claro);
+}
+
+.sig-panel { display: none; }
+.sig-panel.active { display: block; }
+
+.sig-input { width: auto; min-width: 130px; padding: 8px 12px; font-size: 14px; }
+.sig-range { accent-color: var(--azul-medio); width: 220px; }
+
+.sig-chart-title { color: var(--azul-oscuro); font-size: 1.3rem; font-weight: 600; margin-bottom: 15px; }
+.sig-chart-sub { color: #666; font-size: 0.92rem; margin: -8px 0 12px; }
+.sig-chart { width: 100%; height: 440px; min-height: 380px; position: relative; overflow: visible; }
+.sig-card { overflow: visible; min-width: 0; }
+.sig-grid-2 > .sig-card { min-width: 0; }
+.sig-input:disabled { opacity: 0.45; cursor: not-allowed; background: #eef1f5; }
+.sig-label-disabled { opacity: 0.5; }
+.sig-chart .js-plotly-plot, .sig-chart .plot-container { width: 100%; }
+.sig-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 25px; }
+.sig-empty { text-align: center; color: #666; padding: 80px 20px; }
+.sig-empty i { font-size: 1.8em; margin-bottom: 10px; color: var(--azul-claro); }
+
+@media (max-width: 768px) {
+    .sig-tab { flex: 1 1 45%; padding: 10px; font-size: 13px; }
+    .sig-grid-2 { grid-template-columns: 1fr; }
+    .sig-range { width: 100%; }
+}
+
+/* Patrones de admin.html replicados con alcance .sig-main (admin.html los define inline
+   y solo existen en el DOM cuando esa vista fue cargada) */
+.sig-main { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 40px 20px; width: 100%; }
+.sig-main .admin-container { width: 100%; max-width: 1400px; margin: 0 auto; }
+.sig-main .page-title { color: var(--azul-oscuro); text-align: center; font-size: 2.5rem; margin-bottom: 25px; }
+.sig-main .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 25px; }
+.sig-main .summary-card { background: white; border-radius: 10px; padding: 25px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); display: flex; align-items: center; gap: 15px; border-left: 5px solid var(--azul-claro); }
+.sig-main .card-icon { font-size: 30px; color: var(--azul-oscuro); opacity: 0.7; }
+.sig-main .summary-card h3 { color: #666; font-size: 1.05rem; margin: 0; }
+.sig-main .summary-value { font-size: 1.9rem; font-weight: bold; color: var(--azul-oscuro); }
+.sig-main .filter-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sig-main .filter-controls label { color: var(--azul-oscuro); font-weight: 600; font-size: 14px; }
+@media (max-width: 768px) {
+    .sig-main .filter-controls { flex-direction: column; align-items: stretch; gap: 12px; }
+    .sig-main .summary-card { flex-direction: column; text-align: center; }
+    .sig-main .page-title { font-size: 1.8rem; }
+}

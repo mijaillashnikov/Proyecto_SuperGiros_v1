@@ -1,0 +1,223 @@
+<div class="main-content admin-main sig-main">
+    <div class="container admin-container">
+        <h1 class="page-title"><i class="fas fa-chart-pie"></i> Centro de Inteligencia Gerencial (SIG)</h1>
+
+        <div class="card sig-toolbar">
+            <p class="form-text" style="margin:0;">Indicadores operativos, tácticos y estratégicos de SuperGiros.</p>
+            <div class="filter-controls">
+                <button class="btn btn-sm" data-sig-export="csv"><i class="fas fa-file-csv"></i> CSV</button>
+                <button class="btn btn-sm" data-sig-export="xlsx"><i class="fas fa-file-excel"></i> XLSX</button>
+                <button class="btn btn-sm" data-sig-export="pdf"><i class="fas fa-file-pdf"></i> PDF Ejecutivo</button>
+            </div>
+        </div>
+
+        <div class="sig-tabs" role="tablist">
+            <button class="sig-tab active" data-sig-tab="operativo"><i class="fas fa-tasks"></i> Operativo</button>
+            <button class="sig-tab" data-sig-tab="tactico"><i class="fas fa-bullseye"></i> Táctico</button>
+            <button class="sig-tab" data-sig-tab="estrategico"><i class="fas fa-chess"></i> Estratégico</button>
+            <button class="sig-tab" data-sig-tab="proyeccion"><i class="fas fa-chart-line"></i> Proyección y Simulador</button>
+        </div>
+
+        <!-- ===== OPERATIVO ===== -->
+        <section class="sig-panel active" id="sig-panel-operativo">
+            <div class="card sig-card">
+                <div class="filter-controls">
+                    <label for="op-periodo">Alcance / Periodo:</label>
+                    <select id="op-periodo" class="form-control sig-input">
+                        <option value="dia">Día específico</option>
+                        <option value="7d">Últimos 7 días</option>
+                        <option value="30d">Últimos 30 días</option>
+                        <option value="90d">Últimos 90 días</option>
+                        <option value="historico">Histórico completo</option>
+                    </select>
+                    <label for="op-fecha">Fecha:</label>
+                    <input type="date" id="op-fecha" class="form-control sig-input">
+                    <label for="op-estado">Estado:</label>
+                    <select id="op-estado" class="form-control sig-input">
+                        <option value="">Todos</option>
+                        <option value="verificar">Verificar</option>
+                        <option value="operacion">En Operación</option>
+                        <option value="completado">Completado</option>
+                        <option value="rechazada">Rechazada</option>
+                    </select>
+                    <label for="op-tipo">Tipo:</label>
+                    <select id="op-tipo" class="form-control sig-input">
+                        <option value="">Todos</option>
+                        <option value="giro">Giro</option>
+                        <option value="transferencia">Transferencia</option>
+                    </select>
+                    <button class="btn btn-sm" id="op-aplicar"><i class="fas fa-sync-alt"></i> Actualizar</button>
+                </div>
+            </div>
+            <div class="summary-cards">
+                <div class="summary-card" id="card-icb" style="border-left-color:#0c9960;">
+                    <div class="card-icon"><i class="fas fa-traffic-light"></i></div>
+                    <div>
+                        <h3>ICB (Cuello de Botella)</h3>
+                        <p class="summary-value" id="kpi-icb">--</p>
+                        <span class="status completed" id="badge-icb">Meta &lt; 10%</span>
+                    </div>
+                </div>
+                <div class="summary-card" style="border-left-color:var(--azul-medio);">
+                    <div class="card-icon"><i class="fas fa-cash-register"></i></div>
+                    <div>
+                        <h3>CCD Total (S/)</h3>
+                        <p class="summary-value" id="kpi-ccd">--</p>
+                    </div>
+                </div>
+                <div class="summary-card" style="border-left-color:var(--azul);">
+                    <div class="card-icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <div>
+                        <h3>CCD Giros (S/)</h3>
+                        <p class="summary-value" id="kpi-ccd-giro">--</p>
+                    </div>
+                </div>
+                <div class="summary-card" style="border-left-color:var(--azul-claro);">
+                    <div class="card-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <div>
+                        <h3>CCD Transferencias (S/)</h3>
+                        <p class="summary-value" id="kpi-ccd-transf">--</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card sig-card">
+                <h2 class="sig-chart-title">Distribución de estados</h2>
+                <p class="sig-chart-sub" id="sub-estados">Cantidad y porcentaje de operaciones según su estado actual.</p>
+                <div id="chart-estados" class="sig-chart"></div>
+            </div>
+        </section>
+
+        <!-- ===== TÁCTICO ===== -->
+        <section class="sig-panel" id="sig-panel-tactico">
+            <div class="card sig-card">
+                <div class="filter-controls">
+                    <label for="ta-dias">Ventana:</label>
+                    <select id="ta-dias" class="form-control sig-input">
+                        <option value="30">30 días</option>
+                        <option value="60">60 días</option>
+                        <option value="90">90 días</option>
+                    </select>
+                    <label for="ta-monto">Monto mínimo (S/):</label>
+                    <input type="number" id="ta-monto" class="form-control sig-input" min="0" step="10" value="0">
+                    <label for="ta-tipo">Tipo:</label>
+                    <select id="ta-tipo" class="form-control sig-input">
+                        <option value="">Todos</option>
+                        <option value="giro">Giro</option>
+                        <option value="transferencia">Transferencia</option>
+                    </select>
+                    <button class="btn btn-sm" id="ta-aplicar"><i class="fas fa-sync-alt"></i> Actualizar</button>
+                </div>
+            </div>
+            <div class="summary-cards">
+                <div class="summary-card" style="border-left-color:var(--azul-medio);">
+                    <div class="card-icon"><i class="fas fa-receipt"></i></div>
+                    <div>
+                        <h3>TPT (Ticket Promedio, S/)</h3>
+                        <p class="summary-value" id="kpi-tpt">--</p>
+                    </div>
+                </div>
+                <div class="summary-card" style="border-left-color:var(--azul-claro);">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <div>
+                        <h3>ICC (Top 10 clientes)</h3>
+                        <p class="summary-value" id="kpi-icc">--</p>
+                    </div>
+                </div>
+            </div>
+            <div class="sig-grid-2">
+                <div class="card sig-card">
+                    <h2 class="sig-chart-title">MCS: Giro vs. Transferencia</h2>
+                    <p class="sig-chart-sub">Comisión ganada (S/, barras sobre eje izquierdo) frente al monto operado (eje derecho).</p>
+                    <div id="chart-mcs" class="sig-chart"></div>
+                </div>
+                <div class="card sig-card">
+                    <h2 class="sig-chart-title">Pareto Top 10 clientes</h2>
+                    <p class="sig-chart-sub">Los clientes que más mueven dinero y cuánto del total concentran (% acumulado).</p>
+                    <div id="chart-pareto" class="sig-chart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ESTRATÉGICO ===== -->
+        <section class="sig-panel" id="sig-panel-estrategico">
+            <div class="summary-cards">
+                <div class="summary-card" id="card-cagr" style="border-left-color:#0c9960;">
+                    <div class="card-icon"><i class="fas fa-percentage"></i></div>
+                    <div>
+                        <h3>Crecimiento mensual (comisiones)</h3>
+                        <p class="summary-value" id="kpi-cagr">--</p>
+                        <span class="form-text" id="kpi-cagr-detalle"></span>
+                    </div>
+                </div>
+                <div class="summary-card" style="border-left-color:var(--azul-claro);">
+                    <div class="card-icon"><i class="fas fa-user-check"></i></div>
+                    <div>
+                        <h3>TAU (Adopción)</h3>
+                        <p class="summary-value" id="kpi-tau">--</p>
+                        <span class="form-text" id="kpi-tau-detalle"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="card sig-card">
+                <h2 class="sig-chart-title">Evolución mensual de comisiones y volumen</h2>
+                <p class="sig-chart-sub">Comisiones cobradas (eje izquierdo) y monto total operado (eje derecho) por mes.</p>
+                <div id="chart-mensual" class="sig-chart"></div>
+            </div>
+        </section>
+
+        <!-- ===== PROYECCIÓN Y SIMULADOR ===== -->
+        <section class="sig-panel" id="sig-panel-proyeccion">
+            <div class="card sig-card">
+                <h2 class="sig-chart-title">Proyección de liquidez</h2>
+                <p class="sig-chart-sub">Dinero semanal movido, su tendencia suavizada y la estimación para la próxima semana.</p>
+                <div class="filter-controls">
+                    <label for="pr-alpha">Suavizado α: <strong id="pr-alpha-val">0.3</strong></label>
+                    <input type="range" id="pr-alpha" min="0.1" max="0.9" step="0.1" value="0.3" class="sig-range">
+                </div>
+                <div class="summary-cards" style="margin-top:20px;">
+                    <div class="summary-card" style="border-left-color:var(--azul-medio);">
+                        <div class="card-icon"><i class="fas fa-wallet"></i></div>
+                        <div>
+                            <h3>Liquidez estimada próxima semana (S/)</h3>
+                            <p class="summary-value" id="kpi-liquidez">--</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="chart-proyeccion" class="sig-chart"></div>
+            </div>
+
+            <div class="card sig-card">
+                <h2 class="sig-chart-title">Simulador tarifario (What-If)</h2>
+                <p class="sig-chart-sub">Estima cuánto ganarías en comisiones si cambiaras las tasas, con las operaciones completadas del periodo.</p>
+                <div class="filter-controls">
+                    <label for="sim-giro">Tasa Giro (%):</label>
+                    <input type="number" id="sim-giro" class="form-control sig-input" min="0" max="25" step="0.1" value="1.5">
+                    <label for="sim-transf">Tasa Transferencia (%):</label>
+                    <input type="number" id="sim-transf" class="form-control sig-input" min="0" max="25" step="0.1" value="2.0">
+                    <label for="sim-dias">Ventana:</label>
+                    <select id="sim-dias" class="form-control sig-input">
+                        <option value="30">30 días</option>
+                        <option value="60">60 días</option>
+                        <option value="90">90 días</option>
+                    </select>
+                    <button class="btn btn-sm" id="sim-ejecutar"><i class="fas fa-calculator"></i> Simular</button>
+                </div>
+                <div class="summary-cards" style="margin-top:20px;">
+                    <div class="summary-card" style="border-left-color:var(--azul);">
+                        <div class="card-icon"><i class="fas fa-coins"></i></div>
+                        <div><h3>Ingresos actuales (S/)</h3><p class="summary-value" id="sim-actual">--</p></div>
+                    </div>
+                    <div class="summary-card" style="border-left-color:var(--azul-claro);">
+                        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                        <div><h3>Ingresos proyectados (S/)</h3><p class="summary-value" id="sim-proy">--</p></div>
+                    </div>
+                    <div class="summary-card" id="card-sim-delta" style="border-left-color:#0c9960;">
+                        <div class="card-icon"><i class="fas fa-balance-scale"></i></div>
+                        <div><h3>Diferencia</h3><p class="summary-value" id="sim-delta">--</p></div>
+                    </div>
+                </div>
+                <div id="chart-simulacion" class="sig-chart"></div>
+            </div>
+        </section>
+    </div>
+</div>

@@ -1,5 +1,5 @@
 """Controlador de usuarios: registro, autenticación, recuperación y config."""
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, session
 
 from app.services.configuracion_service import ConfiguracionService
 from app.services.usuario_service import UsuarioService
@@ -23,8 +23,18 @@ def login():
     documento = datos.get("documento") or datos.get("dni")
     password = datos.get("password")
     resultado = _usuario_service.iniciar_sesion(documento, password)
+    if resultado.get("success"):
+        # Sesión ligera para proteger /api/admin/reportes/* (no altera el JSON de la v1)
+        session["user_id"] = resultado.get("id")
+        session["role"] = resultado.get("role")
     status = 200 if resultado.get("success") else 401
     return jsonify(resultado), status
+
+
+@usuario_bp.route("/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return jsonify({"success": True})
 
 
 @usuario_bp.route("/usuarios/<int:id_usuario>", methods=["GET"])

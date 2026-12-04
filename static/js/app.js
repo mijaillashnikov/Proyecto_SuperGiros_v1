@@ -17,7 +17,7 @@ const appState = {
     },
 };
 
-const PAGINAS_PROTEGIDAS = ['mi-cuenta', 'transferencias', 'giros', 'admin'];
+const PAGINAS_PROTEGIDAS = ['mi-cuenta', 'transferencias', 'giros', 'admin', 'dashboard'];
 
 // ---------------------------------------------------------------------
 // Helpers de sesión (sessionStorage)
@@ -101,6 +101,16 @@ function navigateTo(page) {
 async function loadPageContent(page) {
     try {
         const res = await fetch('/page/' + page, { headers: { 'Accept': 'text/html' } });
+        if (res.status === 403) {
+            // Sesión de Flask ausente/expirada aunque sessionStorage diga "admin"
+            clearSession();
+            updateAuthUI();
+            appState.currentPage = null;
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ title: 'Sesión expirada', text: 'Inicia sesión nuevamente como administrador.', icon: 'warning', confirmButtonColor: '#27368C' });
+            }
+            return navigateTo('sesion');
+        }
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const html = await res.text();
         document.getElementById('app-content').innerHTML = html;
@@ -127,6 +137,7 @@ function runPageInit(page) {
         case 'transferencias': return initTransferenciasPage();
         case 'giros': return initGirosPage();
         case 'admin': return initAdminPage();
+        case 'dashboard': return initDashboardPage();
     }
 }
 
@@ -145,15 +156,15 @@ function updateAuthUI() {
 
     if (isUser) {
         set('miCuentaLink', 'block'); set('transferenciasLink', 'block'); set('girosLink', 'block');
-        set('adminDashboardLink', 'none');
+        set('adminDashboardLink', 'none'); set('sigDashboardLink', 'none');
         set('logoutBtn', 'block'); set('loginLink', 'none'); set('registerLink', 'none');
     } else if (isAdmin) {
         set('miCuentaLink', 'none'); set('transferenciasLink', 'none'); set('girosLink', 'none');
-        set('adminDashboardLink', 'block');
+        set('adminDashboardLink', 'block'); set('sigDashboardLink', 'block');
         set('logoutBtn', 'block'); set('loginLink', 'none'); set('registerLink', 'none');
     } else {
         set('miCuentaLink', 'none'); set('transferenciasLink', 'block'); set('girosLink', 'block');
-        set('adminDashboardLink', 'none');
+        set('adminDashboardLink', 'none'); set('sigDashboardLink', 'none');
         set('logoutBtn', 'none'); set('loginLink', 'block'); set('registerLink', 'block');
     }
 }
@@ -173,6 +184,8 @@ function verificarAcceso(pagina) {
 }
 
 function logoutUser(silent) {
+    // Cierra también la sesión de Flask (la usa el SIG); un fallo de red no impide salir
+    apiPost('/api/logout', {}).catch(() => {});
     clearSession();
     appState.currentPage = null;
     updateAuthUI();
@@ -932,6 +945,18 @@ function initAdminPage() {
 
     document.getElementById('filter-estado').addEventListener('change', function () { mostrarTransacciones(this.value); });
     cargarTransacciones();
+}
+
+// =====================================================================
+// PÁGINA: DASHBOARD SIG (la lógica vive en dashboard.js)
+// =====================================================================
+function initDashboardPage() {
+    const session = getSession();
+    if (!session.success || session.role !== 'admin') {
+        appState.currentPage = null;
+        return navigateTo('index-content');
+    }
+    if (typeof window.initDashboardSIG === 'function') window.initDashboardSIG();
 }
 
 // Exponer navegación global (para onclick / botones inline)
